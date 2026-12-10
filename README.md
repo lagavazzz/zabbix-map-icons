@@ -39,3 +39,25 @@ Typical use
 To also add the classic icons, run it with --source <folder>/png_classic pointing at a folder you’ve unzipped. Those names aren’t built into Zabbix, so they’ll be created as new icons.
 
 Added an archive with Haloween icons 🎃
+
+
+## Winter holidays edition ❄️
+
+Added an archive with winter holidays icons, and a matching frontend theme for Zabbix 8.0.
+
+**zabbix_winter_map_icons.zip** dresses the flat set for the season: a Santa hat on the server, a gift-box UPS, a fireplace firewall, candy-cane router antennas, string lights on switches and racks, and a snowman peeking out of the rack. File names, pixel sizes and image IDs are the same as the built-in icons, so it installs and rolls back with the same script:
+
+```
+./zabbix_import_map_icons.py --url https://zabbix.example.com --token "$ZABBIX_API_TOKEN" \
+    --source zabbix_winter_map_icons.zip --backup ./icons_before_winter --skip-version-check
+```
+
+**zabbix_winter_theme_module.zip** is a frontend module, so nothing in Zabbix itself is edited. Copy the winter-holidays folder into ui/modules/, then go to Administration > General > Modules, click Scan directory and enable it. Dark themes become Silent Night, light themes become Frosty Morning, and you get string lights under the page header, a snow-capped logo, a tree, a snowman and gift boxes in the sidebar, and light snowfall (click the snowman to switch it off). Severity colours and the high-contrast themes are not changed. Disable the module after the holidays and everything is back.
+
+Design previews:
+
+![Dashboard with the winter theme](zabbix-winter-dashboard.png)
+
+![Map with the winter icons](zabbix-winter-map.png)
+
+![Winter icons](preview_winter_128.png)
